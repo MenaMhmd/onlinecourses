@@ -137,6 +137,17 @@ class CourseController extends Controller
         return view('admin.managecourse', compact('courses'));
     }
 
+    public function details($course = null)
+    {
+        if ($course === null) {
+            return view('coursedetails', ['course' => null]);
+        }
+
+        $course = Course::with('lessons')->findOrFail($course);
+
+        return view('coursedetails', compact('course'));
+    }
+
     public function getCoursesForDashboard()
     {
         $courses = Course::latest()->get();

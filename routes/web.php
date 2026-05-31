@@ -13,9 +13,7 @@ Route::get('/courses', function () {
     return view('courses');
 })->name('courses');
 
-Route::get('/coursedetails', function () {
-    return view('coursedetails');
-})->name('coursedetails');
+Route::get('/coursedetails/{course?}', [CourseController::class, 'details'])->name('coursedetails');
 
 Route::get('/addcourse', function () {
     return view('admin.addcourse');

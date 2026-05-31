@@ -4,6 +4,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Course extends Model
 {
@@ -30,4 +31,8 @@ class Course extends Model
         'Instructor_Name',
     ];
 
+    public function lessons(): HasMany
+    {
+        return $this->hasMany(Lesson::class, 'course_id')->orderBy('order');
+    }
 }
