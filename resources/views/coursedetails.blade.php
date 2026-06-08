@@ -952,6 +952,28 @@
             margin-left: 8px;
         }
 
+        .lesson-playable {
+            cursor: pointer;
+        }
+
+        .lesson-video-wrap {
+            display: none;
+            padding: 0 20px 16px 52px;
+            background: var(--white);
+        }
+
+        .lesson-video-wrap.open {
+            display: block;
+        }
+
+        .lesson-video {
+            width: 100%;
+            max-width: 720px;
+            border-radius: 10px;
+            background: #000;
+            display: block;
+        }
+
         /* Reviews */
         .review-summary {
             display: grid;
@@ -1697,6 +1719,45 @@
             <!-- ── CURRICULUM ── -->
             <div class="tab-content" id="tab-curriculum">
                 <div class="section reveal">
+                    @if(!empty($course) && $course->lessons->count())
+                        @php $videoCount = $course->lessons->whereNotNull('video_path')->count(); @endphp
+                        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:20px">{{ $course->lessons->count() }} {{ \Illuminate\Support\Str::plural('lesson', $course->lessons->count()) }} · {{ $videoCount }} {{ \Illuminate\Support\Str::plural('video', $videoCount) }}</p>
+
+                        <div class="curriculum">
+                            <div class="curr-section open">
+                                <div class="curr-header" onclick="toggleSection(this)">
+                                    <div class="curr-header-left">
+                                        <div class="curr-num">1</div>
+                                        <div>
+                                            <div class="curr-title-text">{{ $course->Course_Title ?: 'Course Curriculum' }}</div>
+                                            <div class="curr-meta">{{ $course->Category ?: 'All lessons in this course' }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="curr-header-right">
+                                        <span class="curr-count">{{ $course->lessons->count() }} {{ \Illuminate\Support\Str::plural('lesson', $course->lessons->count()) }}</span>
+                                        <i class="fas fa-chevron-down curr-arrow"></i>
+                                    </div>
+                                </div>
+                                <div class="curr-lessons">
+                                    @foreach($course->lessons as $lesson)
+                                        @php $hasVideo = !empty($lesson->video_path); @endphp
+                                        <div class="lesson @if($hasVideo)lesson-playable @endif" @if($hasVideo)onclick="toggleLessonVideo(this)"@endif>
+                                            <div class="lesson-icon l-video"><i class="fas fa-play"></i></div><span class="lesson-title">{{ $lesson->title ?: 'Lesson '.$loop->iteration }}</span>@if(($lesson->access ?? '') === 'Free')<span class="lesson-free">Free</span>@endif<span class="lesson-dur" style="margin-left:auto">{{ $lesson->duration ?: ($hasVideo ? 'Video' : '—') }}</span>
+                                        </div>
+                                        @if($hasVideo)
+                                        <div class="lesson-video-wrap">
+                                            <video class="lesson-video" controls preload="none" src="{{ asset('storage/'.$lesson->video_path) }}">
+                                                Your browser does not support the video tag.
+                                            </video>
+                                        </div>
+                                        @endif
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @elseif(!empty($course))
+                        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:20px">No lessons have been added to this course yet.</p>
+                    @else
                     <p style="font-size:0.86rem;color:var(--muted);margin-bottom:20px">12 sections · 180 lessons · 36h 14m total length</p>
 
                     <div class="curriculum">
@@ -1845,6 +1906,7 @@
                         </div>
 
                     </div>
+                    @endif
                 </div>
             </div>
 
@@ -2032,6 +2094,17 @@
         function toggleSection(header) {
             const section = header.parentElement;
             section.classList.toggle('open');
+        }
+
+        // Inline lesson video player
+        function toggleLessonVideo(row) {
+            const wrap = row.nextElementSibling;
+            if (!wrap || !wrap.classList.contains('lesson-video-wrap')) return;
+            const isOpen = wrap.classList.toggle('open');
+            const video = wrap.querySelector('video');
+            if (!isOpen && video) {
+                video.pause();
+            }
         }
 
         // Wishlist toggle

@@ -766,7 +766,7 @@
                         <div class="ccs">{{$course->Short_Description}}</div>
                         <div class="ccn"><span>🎓 3,200</span><span>⭐ 4.9</span><span>💲 {{$course->Price}}</span></div>
                     </div>
-                    <div class="ccf"><button class="cca v" onclick="toast('👁 Viewing Flutter Masterclass')">👁 View</button><button class="cca e" onclick="toast('✏️ Editing Flutter Masterclass')">✏️ Edit</button><button class="cca d" onclick="delCourse(this)">🗑</button></div>
+                    <div class="ccf"><a class="cca v" href="{{ route('coursedetails', ['course' => $course->id]) }}">👁 View</a><button class="cca e" onclick="toast('✏️ Editing {{ $course->Course_Title }}')">✏️ Edit</button><button class="cca d" onclick="delCourse(this)">🗑</button></div>
                 </div>
                 @endforeach
          

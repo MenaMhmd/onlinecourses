@@ -1526,6 +1526,234 @@
 
         }
 
+        /* ============================================================
+           Visual refresh — more attractive Add Course page
+           ============================================================ */
+        .content {
+            position: relative;
+        }
+
+        .content::before {
+            content: "";
+            position: fixed;
+            top: 68px;
+            right: 0;
+            bottom: 0;
+            left: var(--sidebar-w);
+            background:
+                radial-gradient(900px 380px at 100% -5%, rgba(224, 160, 48, .10), transparent 60%),
+                radial-gradient(700px 360px at -5% 110%, rgba(14, 124, 134, .08), transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content > form {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Hero header banner ── */
+        .ph {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(125deg, #0f1b2d 0%, #16263d 55%, #1d3550 100%);
+            border-radius: 18px;
+            padding: 30px 34px;
+            box-shadow: 0 18px 40px -18px rgba(15, 27, 45, .55);
+        }
+
+        .ph::after {
+            content: "";
+            position: absolute;
+            top: -60px;
+            right: -40px;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, var(--primary-glow), transparent 70%);
+            pointer-events: none;
+        }
+
+        .ph > div {
+            position: relative;
+            z-index: 1;
+        }
+
+        .ph .stag {
+            color: #ffd98a;
+            background: rgba(255, 255, 255, .10);
+            border: 1px solid rgba(255, 217, 138, .35);
+            backdrop-filter: blur(4px);
+        }
+
+        .ph h2 {
+            color: #fff;
+            font-size: 1.85rem;
+            letter-spacing: -.3px;
+        }
+
+        .ph h2 em {
+            background: linear-gradient(120deg, var(--primary), #f2c879);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ph p {
+            color: rgba(255, 255, 255, .72);
+            font-size: .9rem;
+        }
+
+        /* ── Step cards ── */
+        .fb {
+            position: relative;
+            border: 1px solid rgba(14, 124, 134, .10);
+            border-radius: 16px;
+            padding: 26px 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px -22px rgba(15, 27, 45, .45);
+            transition: transform .25s var(--ease, ease), box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .fb::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            border-radius: 16px 0 0 16px;
+            background: linear-gradient(180deg, var(--primary), var(--gold));
+            opacity: 0;
+            transition: opacity .25s ease;
+        }
+
+        .fb:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 22px 44px -24px rgba(15, 27, 45, .5);
+            border-color: rgba(224, 160, 48, .35);
+        }
+
+        .fb:hover::before {
+            opacity: 1;
+        }
+
+        .fbt {
+            font-size: 1.05rem;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        /* ── Step number badge ── */
+        .sn {
+            width: 30px;
+            height: 30px;
+            font-size: .8rem;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        /* ── Inputs ── */
+        .fc {
+            background: var(--surface);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 11px 14px;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .fc:focus {
+            border-color: var(--primary);
+            background: var(--surface);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .fgrp label {
+            color: var(--text);
+            opacity: .72;
+        }
+
+        /* ── Upload / drop zones ── */
+        .idr {
+            border: 2px dashed rgba(14, 124, 134, .28);
+            border-radius: 14px;
+            background: linear-gradient(180deg, var(--surface2), var(--surface));
+            transition: border-color .2s ease, background .2s ease, transform .2s ease;
+        }
+
+        .idr:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .idr .iico {
+            font-size: 2.4rem;
+        }
+
+        /* ── Lesson rows ── */
+        .lr {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 14px 16px;
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+
+        .lr:hover {
+            transform: translateY(-2px);
+            border-color: rgba(224, 160, 48, .4);
+            box-shadow: 0 12px 26px -20px rgba(15, 27, 45, .5);
+        }
+
+        .alb {
+            border-radius: 12px;
+            padding: 13px;
+            font-weight: 500;
+        }
+
+        .alb:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            padding: 11px 24px;
+            border-radius: 11px;
+            font-weight: 600;
+        }
+
+        .btn-p {
+            box-shadow: 0 8px 22px -6px var(--primary-glow);
+        }
+
+        .btn-p:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -8px var(--primary-glow);
+        }
+
+        /* ── Sticky action bar ── */
+        .fa2 {
+            position: sticky;
+            bottom: 18px;
+            margin-top: 26px;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, .82);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            box-shadow: 0 12px 30px -18px rgba(15, 27, 45, .5);
+        }
+
+        @media (max-width: 720px) {
+            .content::before { left: 0; }
+            .ph { padding: 24px; }
+            .ph h2 { font-size: 1.5rem; }
+        }
     </style>
 
     <!-- SweetAlert2 CDN -->
